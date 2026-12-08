@@ -1,0 +1,171 @@
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--forest);
+  color: #E7EFE6;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 60;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.25s ease;
+}
+
+/* Brand */
+.sb-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.sb-logo {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--sage), var(--forest-500));
+  display: grid; place-items: center;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25), inset 0 0 0 1px rgba(255,255,255,0.12);
+  position: relative;
+}
+.sb-logo::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 12px;
+  border: 1px solid rgba(135,169,107,0.25);
+  pointer-events: none;
+}
+.sb-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+.sb-name { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; color: #fff; }
+.sb-tag { font-size: 10.5px; color: rgba(231,239,230,0.6); letter-spacing: 0.3px; }
+.sb-close { display: none; margin-left: auto; color: rgba(231,239,230,0.7); }
+
+/* Portal switch */
+.portal-switch {
+  display: flex;
+  margin: 14px 14px 6px;
+  background: rgba(0,0,0,0.22);
+  border-radius: 8px;
+  padding: 3px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.portal-tab {
+  flex: 1;
+  padding: 7px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(231,239,230,0.55);
+  border-radius: 6px;
+  transition: all 0.18s ease;
+  letter-spacing: 0.2px;
+}
+.portal-tab:hover { color: rgba(231,239,230,0.85); }
+.portal-tab.active {
+  background: var(--sage);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+/* Nav */
+.sb-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 16px;
+}
+.sb-nav-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: rgba(231,239,230,0.38);
+  margin: 8px 10px 6px;
+}
+.sb-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  color: rgba(231,239,230,0.72);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  margin-bottom: 2px;
+  transition: all 0.15s ease;
+  position: relative;
+}
+.sb-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+.sb-item.active {
+  background: rgba(135,169,107,0.16);
+  color: #fff;
+}
+.sb-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 8px; bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--sage);
+}
+.sb-item span { flex: 1; }
+.sb-badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+
+/* Footer satellite card */
+.sb-footer { padding: 12px 14px 18px; }
+.sb-sat-card {
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 9px;
+  padding: 11px 12px;
+}
+.sb-sat-row { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.sb-sat-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 0 3px rgba(135,169,107,0.25);
+  animation: satPulse 2.4s infinite ease-in-out;
+}
+@keyframes satPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(135,169,107,0.25); }
+  50% { box-shadow: 0 0 0 6px rgba(135,169,107,0.10); }
+}
+.sb-sat-label { font-size: 10.5px; color: rgba(231,239,230,0.6); letter-spacing: 0.4px; }
+.sb-sat-value { font-size: 12px; font-weight: 600; color: #fff; margin: 0; }
+.sb-sat-coord { font-size: 10.5px; color: rgba(231,239,230,0.5); margin: 2px 0 0; }
+
+.sb-overlay { display: none; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .sb-close { display: inline-flex; }
+  .sb-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(27,58,47,0.45);
+    z-index: 55;
+  }
+}

@@ -1,0 +1,82 @@
+/* ============================================================
+   CropPulse — Global Design System
+   ============================================================ */
+
+:root {
+  /* Core palette */
+  --forest: #1B3A2F;          /* deep forest green — sidebar */
+  --forest-700: #234938;
+  --forest-600: #2D5A47;
+  --forest-500: #36704F;
+  --cream: #F6F2E8;           /* warm cream — page background */
+  --cream-200: #EFE9DA;
+  --off-white: #FFFFFF;       /* cards */
+  --sage: #87A96B;            /* sage green */
+  --sage-200: #DCE5C9;
+  --sage-100: #ECF0E1;
+  --yellow: #C9A227;          /* muted yellow — moderate */
+  --yellow-100: #F3E9C4;
+  --red: #A8413A;             /* natural red — critical */
+  --red-100: #EFD4D0;
+  --sat-blue: #3D6699;        /* satellite blue accent */
+  --navy: #1E2A3A;            /* navy text accent */
+  --slate: #5B6670;           /* secondary text */
+  --slate-400: #8A949D;
+  --border: #E4DECF;          /* warm thin borders */
+  --border-strong: #D3CCB8;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', Consolas, monospace;
+
+  /* Shadows — subtle */
+  --shadow-sm: 0 1px 2px rgba(27, 58, 47, 0.04), 0 1px 3px rgba(27, 58, 47, 0.06);
+  --shadow-md: 0 2px 6px rgba(27, 58, 47, 0.06), 0 4px 12px rgba(27, 58, 47, 0.05);
+  --shadow-lg: 0 6px 24px rgba(27, 58, 47, 0.10);
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* Layout */
+  --sidebar-w: 264px;
+  --header-h: 64px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Scrollbars — subtle, themed */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C9C0AA; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #B0A687; }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
