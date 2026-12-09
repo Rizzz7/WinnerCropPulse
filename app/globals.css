@@ -1,0 +1,151 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-healthy: var(--status-healthy);
+  --color-watch: var(--status-watch);
+  --color-alert: var(--status-alert);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  color-scheme: dark;
+  --forest: #0B2A1B;
+  --cream: #F2F7F3;
+  --ink: #12301f;
+
+  --background: #04140D;
+  --foreground: #F2F7F3;
+  --card: #0B2A1B;
+  --card-foreground: #F2F7F3;
+  --popover: #0B2A1B;
+  --popover-foreground: #F2F7F3;
+  --primary: #8EE04E;
+  --primary-foreground: #04140D;
+  --secondary: #0B2A1B;
+  --secondary-foreground: #F2F7F3;
+  --muted: #0B2A1B;
+  --muted-foreground: color-mix(in oklab, #F2F7F3 80%, transparent);
+  --accent: #8EE04E;
+  --accent-foreground: #04140D;
+  --destructive: #b5522a;
+  --border: color-mix(in oklab, #8EE04E 22%, transparent);
+  --input: color-mix(in oklab, #F2F7F3 16%, transparent);
+  --ring: #8EE04E;
+  --radius: 0.875rem;
+  --shade: color-mix(in oklab, #04140D 45%, transparent);
+
+  --status-healthy: #4fa043;
+  --status-watch: #d6b83f;
+  --status-alert: #e0483b;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility glass {
+  background: rgb(11 42 27 / 0.6);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@utility panel {
+  background: rgb(11 42 27 / 0.6);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 0 32px -14px rgb(142 224 78 / 0.4),
+    inset 0 1px 0 rgb(242 247 243 / 0.05);
+}
+
+@utility glow {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--primary) 18%, transparent),
+    0 0 40px -12px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+/* Soft light behind glass sections so the blur has something to pick up. */
+@utility bloom {
+  background-image:
+    radial-gradient(60% 45% at 15% 55%, rgb(142 224 78 / 0.09), transparent 70%),
+    radial-gradient(50% 40% at 85% 75%, rgb(31 122 74 / 0.16), transparent 70%);
+}
+
+section[id]:not(#top) {
+  scroll-margin-top: 5rem;
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    translate 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@media (hover: hover) {
+  .panel:hover {
+    translate: 0 -4px;
+    border-color: rgb(142 224 78 / 0.5);
+  }
+}
+
+.field-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.field-hit:focus-visible > polygon:first-child {
+  stroke: #f2f7f3;
+  stroke-opacity: 1;
+  stroke-width: 5;
+}
